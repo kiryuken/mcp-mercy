@@ -6,6 +6,12 @@ import { repositoryItem, repositorySearch } from "./repository.mjs";
 import { repositoryOai } from "./oai.mjs";
 import { readPdf } from "./pdf.mjs";
 import {
+  writingRules,
+  writingStructure,
+  writingValidate,
+  writingWorkflow,
+} from "./writing/index.mjs";
+import {
   catalogFieldsSchema,
   catalogItemSchema,
   catalogSearchSchema,
@@ -13,6 +19,10 @@ import {
   repositoryItemSchema,
   repositorySearchSchema,
   pdfReadSchema,
+  writingRulesSchema,
+  writingStructureSchema,
+  writingValidateSchema,
+  writingWorkflowSchema,
 } from "./schemas.mjs";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -68,8 +78,42 @@ export function createServer() {
       {},
       () => authStatus(),
     ],
+    [
+      "writing_rules",
+      "Muat aturan Academic Writing sebelum menulis abstrak atau BAB I. Aturan usulan tersedia jika diminta.",
+      writingRulesSchema,
+      writingRules,
+      false,
+    ],
+    [
+      "writing_structure",
+      "Lihat template abstrak proposal/final atau BAB I dan informasi penelitian yang masih diperlukan.",
+      writingStructureSchema,
+      writingStructure,
+      false,
+    ],
+    [
+      "writing_workflow",
+      "Dapatkan panduan menyusun, meninjau, atau merevisi draf, termasuk rubrik dan penelusuran bukti.",
+      writingWorkflowSchema,
+      writingWorkflow,
+      false,
+    ],
+    [
+      "writing_validate",
+      "Periksa draf Markdown abstrak atau BAB I dan lihat aturan yang perlu ditinjau secara semantik.",
+      writingValidateSchema,
+      writingValidate,
+      false,
+    ],
   ];
-  for (const [name, description, inputSchema, handler] of tools) {
+  for (const [
+    name,
+    description,
+    inputSchema,
+    handler,
+    openWorldHint = name !== "auth_status",
+  ] of tools) {
     server.registerTool(
       name,
       {
@@ -79,7 +123,7 @@ export function createServer() {
           readOnlyHint: true,
           destructiveHint: false,
           idempotentHint: true,
-          openWorldHint: name !== "auth_status",
+          openWorldHint,
         },
       },
       async (args) => {

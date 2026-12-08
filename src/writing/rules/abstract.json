@@ -1,0 +1,62 @@
+{
+  "section": "abstract",
+  "rulesetVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "ABS-001",
+      "name": "Kejelasan kalimat",
+      "description": "Setiap kalimat dalam abstrak mempunyai maksud yang jelas.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "semantic",
+      "source": "user_conversation",
+      "appliesTo": ["abstract"],
+      "review": "Ringkas maksud tiap kalimat. Jika maksud perlu ditebak, catat lokasi, unsur yang belum jelas, dan perbaikan berdasarkan fakta yang tersedia."
+    },
+    {
+      "id": "ABS-002",
+      "name": "Kelengkapan kalimat",
+      "description": "Abstrak bebas dari kalimat atau pernyataan yang menggantung.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "semantic",
+      "source": "user_conversation",
+      "appliesTo": ["abstract"],
+      "review": "Periksa apakah rujukan seperti “hal tersebut” menunjuk pada objek yang jelas dan apakah klaim, tujuan, atau hubungan sebab-akibat selesai dijelaskan. Catat lokasi dan alasan jika unsur penting hilang."
+    },
+    {
+      "id": "ABS-003",
+      "name": "Hubungan antarkalimat",
+      "description": "Kalimat yang berdekatan saling berkaitan jika relevan.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["abstract"],
+      "review": "Periksa hubungan gagasan antarkalimat dan tunjukkan perpindahan yang sulit diikuti."
+    },
+    {
+      "id": "ABS-004",
+      "name": "Kecukupan konteks",
+      "description": "Objek, istilah, rujukan, dan masalah memiliki konteks memadai.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["abstract"],
+      "review": "Identifikasi objek, istilah, atau masalah yang memerlukan konteks tambahan untuk dipahami."
+    },
+    {
+      "id": "ABS-005",
+      "name": "Keutuhan abstrak",
+      "description": "Abstrak membentuk kesatuan pembahasan yang utuh.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["abstract"],
+      "review": "Periksa hubungan konteks, masalah, tujuan, dan metode dengan hasil dan kesimpulan yang tersedia pada abstrak final."
+    }
+  ],
+  "aliases": []
+}

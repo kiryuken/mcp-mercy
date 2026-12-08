@@ -6,7 +6,7 @@ Repositori resmi proyek: [kiryuken/mcp-mercy](https://github.com/kiryuken/mcp-me
 
 Paket [`mcp-mercy`](https://www.npmjs.com/package/mcp-mercy) didistribusikan melalui registry npm. Instalasi GitHub/curl memakai branch `main` repositori publik; checkout lokal juga dapat dipakai untuk pengembangan.
 
-Fitur `pdf_read` memerlukan versi `1.1.0` atau lebih baru. Periksa versi registry dengan `npm view mcp-mercy version`. Jika perubahan yang dibutuhkan belum dirilis, instal dari checkout source terbaru.
+Academic Writing tersedia mulai `1.2.0`, bersama tool pembacaan PDF publik `pdf_read`. Periksa versi registry dengan `npm view mcp-mercy version`. Jika perubahan yang dibutuhkan belum dirilis, instal dari checkout source terbaru.
 
 ## Persyaratan
 
@@ -38,11 +38,11 @@ mercy --version
 ### Dari registry npm
 
 ```bash
-npm install --global mcp-mercy
-mercy --help
+npm install --global mcp-mercy@latest
+mercy --version
 ```
 
-Untuk memilih versi tertentu, gunakan `mcp-mercy@VERSI`, misalnya `mcp-mercy@1.0.0`.
+Untuk memilih versi tertentu, gunakan `mcp-mercy@VERSI`, misalnya `mcp-mercy@1.2.0` setelah versi tersebut diterbitkan.
 
 ### Dari checkout lokal
 
@@ -207,7 +207,14 @@ mercy status
 
 ## Pembaruan dan penghapusan
 
-Untuk memperbarui instalasi dari GitHub, ulangi perintah npm atau installer yang sama. Gunakan prefix yang sama dengan instalasi awal. Untuk paket registry, gunakan `npm install --global mcp-mercy@VERSI` atau `npm install --global mcp-mercy@latest`.
+Untuk memperbarui dari registry npm, jalankan perintah berikut. Gunakan `--prefix` dari instalasi awal jika Anda memakai direktori khusus.
+
+```bash
+npm install --global mcp-mercy@latest
+mercy --version
+```
+
+Setelah memperbarui, buka ulang harness agar server stdio yang baru dimulai. Konfigurasi harness yang memakai prefix yang sama bisa digunakan kembali. Untuk memperbarui instalasi dari GitHub, ulangi perintah npm atau installer yang sama.
 
 Hapus instalasi npm default:
 

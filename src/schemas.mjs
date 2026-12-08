@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { COLLECTIONS } from "./config.mjs";
+import { unsupportedWritingSection, writingSections } from "./writing/rules.mjs";
 
 const collection = z.enum(Object.keys(COLLECTIONS));
 const id = z.string().regex(/^\d{1,30}$/, "ID harus berisi 1 sampai 30 digit.");
@@ -85,3 +86,66 @@ export function validateOai(params) {
   }
   return parsed;
 }
+
+const writingSection = z.enum(writingSections, {
+  error: unsupportedWritingSection,
+});
+const researchStage = z.enum(["proposal", "final"]).optional();
+const writingLanguage = z.enum(["id", "en"]).default("id");
+const writingDetail = z.string().trim().min(1).max(10000);
+const writingItems = z
+  .array(z.strictObject({ id: z.string().trim().min(1).max(100), text }))
+  .max(100)
+  .refine(
+    (items) => new Set(items.map(({ id }) => id)).size === items.length,
+    "ID item dalam satu daftar harus unik.",
+  );
+const draftContent = z
+  .string()
+  .max(100000)
+  .refine((value) => value.trim().length > 0, "Isi Markdown wajib diisi.");
+const writingContext = z.strictObject({
+  title: text.optional(),
+  topic: text.optional(),
+  language: writingLanguage,
+  phenomenon: writingDetail.optional(),
+  problem: writingDetail.optional(),
+  problems: writingItems.optional(),
+  researchQuestions: writingItems.optional(),
+  objectives: writingDetail.optional(),
+  method: writingDetail.optional(),
+  data: writingDetail.optional(),
+  results: writingDetail.optional(),
+  conclusion: writingDetail.optional(),
+  sources: z.array(text).max(50).optional(),
+  previousDraft: draftContent.optional(),
+  chapterStructure: z.array(z.string().trim().min(1).max(150)).min(1).max(30).optional(),
+});
+export const writingRulesSchema = z.strictObject({
+  section: writingSection,
+  includeProposed: z.boolean().default(false),
+});
+export const writingStructureSchema = z.strictObject({
+  section: writingSection,
+  researchStage,
+  context: writingContext.optional(),
+});
+export const writingWorkflowSchema = writingStructureSchema.extend({
+  mode: z.enum(["draft", "review", "revise"]),
+  revisionLimit: z.number().int().min(1).max(10).default(3),
+});
+export const writingValidateSchema = z.strictObject({
+  section: writingSection,
+  content: draftContent,
+  researchStage,
+  isComplete: z.boolean().default(false),
+  structuredData: z
+    .strictObject({
+      language: writingLanguage,
+      problems: writingItems.optional(),
+      researchQuestions: writingItems.optional(),
+      results: writingDetail.optional(),
+      conclusion: writingDetail.optional(),
+    })
+    .optional(),
+});

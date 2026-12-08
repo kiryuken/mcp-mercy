@@ -48,16 +48,31 @@ npm run format
 npm run check
 npm run test:coverage
 npm audit --audit-level=moderate
+npm run test:pack
 npm pack --dry-run
 ```
 
 Jalankan `npm run test:live` jika mengubah struktur permintaan atau asumsi terhadap sumber kampus. Uji live tidak menggunakan akun dan mengambil satu PDF publik untuk menguji pembacaan teks. Login browser interaktif perlu diperiksa manual bila alurnya berubah. Fixture PDF offline harus sintetis dan tidak memuat dokumen pengguna.
 
-Dependensi `minimatch` di-override ke versi 11.0.1 atau lebih baru untuk menutup [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) pada rantai tooling ESLint. Evaluasi kembali override setelah upstream memakai versi yang sudah ditambal.
+Override `minimatch` mengharuskan minimal 11.0.8 pada rantai tooling ESLint. [Advisori minimatch](https://github.com/advisories/GHSA-hqmv-qgp3-jx75). Evaluasi kembali override setelah upstream memakai versi yang sudah ditambal.
 
 ## Pull request
 
 Jelaskan masalah, perubahan perilaku, dan hasil verifikasi. Perbarui dokumentasi ketika nama parameter, respons, persyaratan runtime, atau konfigurasi berubah. Catat perubahan pengguna di bagian `Unreleased` pada changelog.
+
+## Rilis npm
+
+Setelah maintainer menyetujui pull request dan versi, siapkan tarball dari commit rilis melalui `npm pack`. Cocokkan isinya dengan hasil pengujian paket, lalu terbitkan tarball tersebut dengan akun maintainer npm. Catat versi dan tanggal rilis di changelog dan buat tag GitHub pada commit rilis.
+
+```bash
+npm pack
+npm publish ./mcp-mercy-1.2.0.tgz
+npm view mcp-mercy@latest version
+npm install --global mcp-mercy@latest
+mercy --version
+```
+
+Sesuaikan nama tarball dengan versi di `package.json`. Verifikasi `mercy serve` menampilkan empat tool penulisan dari instalasi registry melalui klien MCP. [Persyaratan otentikasi publikasi npm](https://docs.npmjs.com/requiring-2fa-for-package-publishing/).
 
 ## Push pertama ke GitHub
 

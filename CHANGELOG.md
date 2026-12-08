@@ -4,22 +4,26 @@
 
 ### Ditambahkan
 
+- Empat tool Academic Writing untuk aturan, template, workflow, dan pemeriksaan Markdown pada abstrak proposal, abstrak final, serta BAB I.
+- Ruleset `1.0.0` dengan status persetujuan, alias aturan global, pemeriksaan format dan jumlah masalah–pertanyaan, serta rubrik semantik untuk klien.
+- Pengujian instalasi tarball npm melalui CLI dan transport MCP stdio di luar checkout proyek.
 - Tool `pdf_read` untuk membaca PDF publik Mercu Buana dengan teks per halaman, citation, SHA-256, dan kelanjutan teks tanpa melewati sisa halaman.
 - Batas unduhan 20 MiB, validasi setiap redirect, timeout, serta worker ekstraksi dengan batas memori dan konkurensi.
 - Pengujian PDF sintetis, penolakan file rusak/berpassword, kontrak MCP, dan PDF publik pada suite live.
 
 ### Diubah
 
-- Versi source disiapkan menjadi `1.1.0`; rilis npm `1.0.0` tetap tersedia sampai pembaruan diterbitkan.
+- Versi source disiapkan menjadi `1.2.0`, mencakup Academic Writing dan perubahan pembacaan PDF yang sebelumnya disiapkan untuk `1.1.0`.
 - Metadata `repository_item` mengarahkan pembacaan file publik ke `pdf_read`.
 
 ### Diperbaiki
 
+- Perbarui dependensi langsung dan transitif yang dilaporkan oleh audit npm.
 - Deteksi browser macOS memakai format path POSIX secara eksplisit agar pengujian lintas platform juga lulus pada runner Windows.
 
 ### Dokumentasi
 
-- Perbarui status distribusi dan panduan instalasi setelah `mcp-mercy@1.0.0` tersedia di npm.
+- Tambahkan panduan Academic Writing serta perintah instalasi dan pembaruan ke versi npm terbaru.
 
 ## 1.0.0 - 2026-11-02
 

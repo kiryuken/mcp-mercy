@@ -24,7 +24,7 @@ test("live upstream contracts through the MCP stdio client", { timeout: 300000 }
     fs.rmSync(dir, { recursive: true, force: true });
   });
   await client.connect(transport);
-  assert.equal((await client.listTools()).tools.length, 8);
+  assert.equal((await client.listTools()).tools.length, 12);
   const call = async (name, args) => {
     const result = await client.callTool({ name, arguments: args }, undefined, { timeout: 90000 });
     assert.notEqual(result.isError, true, `${name}: ${result.content?.[0]?.text}`);

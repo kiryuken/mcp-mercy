@@ -2,7 +2,7 @@
 
 Server [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) untuk menelusuri katalog Digilib dan metadata UMB Repository Universitas Mercu Buana melalui aplikasi AI yang mendukung MCP.
 
-MCP ini menyediakan delapan tool melalui transport stdio, termasuk ekstraksi teks PDF publik untuk riset. Pencarian menggunakan halaman dan endpoint publik kampus. Proyek ini merupakan integrasi independen dan tidak berafiliasi secara resmi dengan Universitas Mercu Buana.
+MCP ini menyediakan dua belas tool melalui transport stdio untuk penelusuran literatur, pembacaan PDF publik, dan penulisan akademik. Pencarian menggunakan halaman dan endpoint publik kampus. Proyek ini merupakan integrasi independen dan tidak berafiliasi secara resmi dengan Universitas Mercu Buana.
 
 ## Fitur
 
@@ -16,6 +16,10 @@ MCP ini menyediakan delapan tool melalui transport stdio, termasuk ekstraksi tek
 | `repository_oai`    | Mengakses enam operasi OAI-PMH, termasuk pagination dengan token               |
 | `pdf_read`          | Membaca teks PDF publik per halaman beserta tautan kutipan dan kelanjutan teks |
 | `auth_status`       | Memeriksa keberadaan sesi Portal lokal tanpa menampilkan nilai cookie          |
+| `writing_rules`     | Memuat aturan dan saran untuk abstrak atau BAB I                               |
+| `writing_structure` | Menampilkan template dan konteks yang masih diperlukan                         |
+| `writing_workflow`  | Memandu penulisan, peninjauan, dan revisi dengan rubrik semantik               |
+| `writing_validate`  | Memeriksa Markdown dan melaporkan temuan per aturan                            |
 
 ## Persyaratan
 
@@ -43,7 +47,7 @@ Ketiga harness tidak perlu dipasang sekaligus. Jalankan MCP dan harness dalam en
 
 ### Dependensi yang dipasang otomatis
 
-Saat memasang `mcp-mercy`, npm ikut memasang SDK MCP, parser HTML/XML, PDF.js untuk ekstraksi teks, serta `playwright-core` untuk alur login. Pengguna tidak perlu memasang library tersebut satu per satu atau memasang alat pembaca PDF terpisah.
+Saat memasang `mcp-mercy`, npm ikut memasang SDK MCP, parser HTML/XML/Markdown, PDF.js untuk ekstraksi teks, serta `playwright-core` untuk alur login. Pengguna tidak perlu memasang library tersebut satu per satu atau memasang alat pembaca PDF terpisah.
 
 Gunakan instalasi npm standar agar dependensi opsional PDF.js ikut tersedia. Browser untuk login dipasang secara terpisah; `playwright-core` tidak mengunduh Chrome/Chromium secara otomatis. OCR belum disediakan.
 
@@ -59,7 +63,7 @@ npm --version
 Instalasi dari npm, berlaku pada Linux, macOS, dan Windows:
 
 ```bash
-npm install --global mcp-mercy
+npm install --global mcp-mercy@latest
 mercy --version
 ```
 
@@ -73,7 +77,7 @@ mercy --help
 
 Installer PowerShell, instalasi dari checkout lokal, pembaruan, dan penghapusan dijelaskan di [panduan instalasi](docs/installation.md).
 
-Paket tersedia di [npm](https://www.npmjs.com/package/mcp-mercy). Fitur `pdf_read` memerlukan versi `1.1.0` atau lebih baru. Periksa versi yang tersedia dengan `npm view mcp-mercy version` dan versi terpasang dengan `mercy --version`. Untuk mencoba perubahan yang belum dirilis, gunakan checkout source terbaru. Instalasi source GitHub dan curl memakai branch `main` repositori ini.
+Paket tersedia di [npm](https://www.npmjs.com/package/mcp-mercy). Academic Writing memerlukan versi `1.2.0` atau lebih baru. Versi ini juga menyertakan `pdf_read`. Jalankan perintah instalasi yang sama untuk memperbarui paket. Periksa versi registry dengan `npm view mcp-mercy version` dan versi terpasang dengan `mercy --version`. Untuk mencoba perubahan yang belum dirilis, gunakan checkout source terbaru. Instalasi source GitHub dan curl memakai branch `main` repositori ini.
 
 ## Konfigurasi klien MCP
 
@@ -113,6 +117,10 @@ repository_oai(verb="ListRecords", metadataPrefix="oai_dc", limit=100)
 
 ID pada contoh berasal dari record publik dan ketersediaannya dapat berubah. Parameter lengkap dan format hasil dijelaskan di [referensi tool](docs/tools.md).
 
+## Menyusun abstrak dan BAB I
+
+Minta klien MCP memuat `writing_rules` sebelum menyusun draf. Gunakan `writing_structure` dan `writing_workflow` untuk memilih template dan melengkapi konteks. Jalankan `writing_validate` pada Markdown dan gunakan rubrik yang dikembalikan untuk meninjau kalimat, transisi, pengantar bab, dan dukungan sumber. [Panduan Academic Writing](docs/academic-writing.md)
+
 ## Membaca publikasi untuk riset
 
 Gunakan `repository_search` dan `repository_item` untuk menemukan tautan file, lalu panggil `pdf_read` pada PDF publik yang relevan. Hasilnya menyediakan teks, nomor halaman fisik, tautan `citation`, serta SHA-256 dokumen agar sumber dapat ditelusuri.
@@ -147,12 +155,13 @@ Perintah berikut ditujukan untuk pengembang dan dijalankan dari checkout source:
 ```bash
 npm run check
 npm run test:coverage
+npm run test:pack
 npm run test:live
 ```
 
 `check` menjalankan lint, pemeriksaan format, dan pengujian offline. Pengujian live terpisah karena membutuhkan jaringan dan bergantung pada layanan kampus. Keduanya menggunakan assertion; kegagalan menghasilkan exit code nonzero.
 
-GitHub Actions dikonfigurasi untuk pemeriksaan offline, coverage, audit dependensi, dan validasi paket pada Node.js 22 serta 24 di Linux, macOS, dan Windows. Pengujian live dapat dijalankan manual dari tab Actions. Lihat [strategi pengujian](docs/testing.md) dan [hasil QA](docs/qa-report.md).
+GitHub Actions dikonfigurasi untuk pemeriksaan offline, coverage, audit dependensi, dan validasi paket pada Node.js 22 serta 24 di Linux, macOS, dan Windows. Pengujian live dapat dijalankan manual dari tab Actions. Lihat [strategi pengujian](docs/testing.md) dan [hasil QA versi 1.1.0](docs/qa-report.md).
 
 ## Struktur proyek
 
@@ -160,6 +169,7 @@ GitHub Actions dikonfigurasi untuk pemeriksaan offline, coverage, audit dependen
 mcp-mercy/
   bin/                  CLI mercy, entry point server, dan utilitas login
   src/                  Implementasi MCP, HTTP, parser, validasi, dan sesi
+    writing/            Ruleset, template, workflow, dan validator Markdown
   scripts/              Installer curl/POSIX dan PowerShell
   test/
     fixtures/           HTML/XML/PDF sintetis untuk pengujian offline

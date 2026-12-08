@@ -11,6 +11,7 @@
 | `npm run check`                    | Lint, format, dan tes offline                   | Tidak    |
 | `npm run test:live`                | Tool MCP terhadap layanan kampus asli           | Ya       |
 | `npm audit --audit-level=moderate` | Advisori seluruh dependensi                     | Ya       |
+| `npm run test:pack`                | Instalasi tarball npm dan smoke test MCP        | Ya       |
 | `npm pack --dry-run`               | Daftar file paket distribusi                    | Tidak    |
 
 ## Unit dan regresi
@@ -29,13 +30,17 @@ Kasus utama yang diuji:
 
 ## Integrasi MCP
 
-`test/server.test.mjs` menghubungkan SDK client dan server melalui `InMemoryTransport`. Tes memeriksa identitas, daftar tool, input schema, respons teks dan terstruktur, penanganan error, dan pemanggilan kedelapan tool. Integrasi `pdf_read` menggunakan unduhan simulasi dengan bytes PDF sintetis yang benar-benar diekstrak oleh worker PDF.js.
+`test/server.test.mjs` menghubungkan SDK client dan server melalui `InMemoryTransport`. Tes memeriksa identitas, daftar tool, input schema, respons teks dan terstruktur, penanganan error, dan pemanggilan kedua belas tool. Integrasi `pdf_read` menggunakan unduhan simulasi dengan bytes PDF sintetis yang benar-benar diekstrak oleh worker PDF.js.
 
 `test/stdio.test.mjs` menjalankan entry point server sebagai subprocess dari working directory lain. Tes melakukan handshake, daftar tool, pemanggilan `auth_status`, dan penutupan klien. Tes juga memeriksa kegagalan login CLI pada terminal noninteraktif.
 
 `test/cli.test.mjs` memeriksa perintah `mercy` dan format konfigurasi ketiga harness, termasuk path Windows dengan spasi dan perbedaan OpenCode 1.x/V2. `test/browser.test.mjs` memeriksa deteksi browser serta pembuka URL untuk Linux, macOS, dan Windows tanpa menjalankan browser asli.
 
 `test/login.test.mjs` menggunakan browser dan terminal simulasi untuk menguji konfirmasi manual, penyimpanan state, penutupan resource, serta fallback URL ketika peluncuran gagal. `test/install.test.mjs` memverifikasi argumen npm installer pada OS yang sesuai, termasuk prefix dengan spasi. Kasus installer Windows berjalan pada runner Windows; kasus POSIX berjalan pada Linux/macOS.
+
+Tes Academic Writing memeriksa ruleset dan alias, pemisahan saran dari aturan wajib, template proposal dan final, serta penilaian Markdown dengan cakupan dan lokasi temuan. Contoh tes bersifat sintetis.
+
+`npm run test:pack` membuat tarball, memasangnya ke prefix sementara, dan memulai CLI yang terpasang dari direktori lain. Tes memanggil keempat tool penulisan, memeriksa versi dan asset, lalu menonaktifkan asset di instalasi sementara untuk memastikan error dilaporkan dengan jelas.
 
 ## Coverage
 

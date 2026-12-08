@@ -1,0 +1,73 @@
+{
+  "section": "global",
+  "rulesetVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "GLB-001",
+      "name": "Cetak miring istilah asing",
+      "description": "Istilah bahasa asing dicetak miring.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "hybrid",
+      "source": "user_note",
+      "appliesTo": ["abstract", "chapter_1"],
+      "review": "Periksa istilah di luar glosarium dan konteks kata serapan, singkatan, nama diri, atau kutipan. Konfirmasi pengecualian yang meragukan."
+    },
+    {
+      "id": "GLB-002",
+      "name": "Konsistensi terminologi",
+      "description": "Gunakan kecerdasan artifisial secara konsisten dalam naskah bahasa Indonesia.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "hybrid",
+      "source": "user_note",
+      "appliesTo": ["abstract", "chapter_1"],
+      "review": "Bedakan istilah dalam prosa dari judul publikasi dan kutipan langsung. Pertahankan redaksi sumber."
+    },
+    {
+      "id": "GLB-003",
+      "name": "Fokus paragraf",
+      "description": "Setiap paragraf memiliki fokus pembahasan yang jelas.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["abstract", "chapter_1"],
+      "review": "Jelaskan fokus paragraf dan tunjukkan kalimat yang keluar dari pembahasan. Jumlah gagasan utama yang diizinkan masih terbuka."
+    },
+    {
+      "id": "GLB-004",
+      "name": "Kesinambungan penjelasan",
+      "description": "Kalimat dalam satu paragraf saling berkaitan dan mengembangkan penjelasan.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "semantic",
+      "source": "user_note",
+      "appliesTo": ["abstract", "chapter_1"],
+      "review": "Periksa apakah kalimat menjelaskan, memperluas, mendukung, atau menegaskan pembahasan sebelumnya. Tunjukkan lompatan gagasan."
+    },
+    {
+      "id": "GLB-005",
+      "name": "Transisi antarparagraf",
+      "description": "Paragraf dalam rangkaian yang sama terhubung secara logis.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "semantic",
+      "source": "user_note",
+      "appliesTo": ["abstract", "chapter_1"],
+      "review": "Jelaskan hubungan substansi antarparagraf dengan mempertimbangkan pergantian subbab. Kata penghubung saja belum menunjukkan hubungan."
+    },
+    {
+      "id": "GLB-006",
+      "name": "Pengantar BAB I",
+      "description": "Setelah judul BAB I terdapat paragraf pengantar sebelum subbab pertama.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "hybrid",
+      "source": "user_note",
+      "appliesTo": ["chapter_1"],
+      "review": "Periksa apakah paragraf pengantar menjelaskan isi BAB I dan mengarahkan pembaca ke pembahasan berikutnya."
+    }
+  ],
+  "aliases": []
+}
