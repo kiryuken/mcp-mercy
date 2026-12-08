@@ -1,200 +1,170 @@
 # mcp-mercy
 
-Server [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) untuk menelusuri katalog Digilib dan metadata UMB Repository Universitas Mercu Buana melalui aplikasi AI yang mendukung MCP.
+MCP Mercy menghubungkan klien AI ke Digilib dan UMB Repository Universitas Mercu Buana. Gunakan paket ini untuk mencari literatur, membaca PDF publik per halaman, menyusun abstrak atau BAB I, dan memeriksa format dokumen Word sebelum diserahkan.
 
-MCP ini menyediakan empat belas tool melalui transport stdio untuk penelusuran literatur, pembacaan PDF publik, dan penulisan akademik. Pencarian menggunakan halaman dan endpoint publik kampus. Proyek ini merupakan integrasi independen dan tidak berafiliasi secara resmi dengan Universitas Mercu Buana.
+Versi `1.2.0` membawa empat belas tool melalui MCP stdio, termasuk Academic Writing, pembaca PDF, serta profil dan validasi DOCX. Proyek ini merupakan integrasi independen dan tidak berafiliasi secara resmi dengan Universitas Mercu Buana. [Paket npm](https://www.npmjs.com/package/mcp-mercy) · [Riwayat versi](CHANGELOG.md)
 
-## Fitur
+## Instalasi dan pembaruan
 
-| Tool                           | Kegunaan                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------ |
-| `catalog_fields`               | Membaca nama field, nilai awal, dan pilihan filter katalog                     |
-| `catalog_search`               | Mencari jurnal, tugas akhir, buku, penelitian, artikel, dan e-book             |
-| `catalog_item`                 | Membaca detail tugas akhir atau buku berdasarkan ID                            |
-| `repository_search`            | Mencari metadata dan tautan dokumen EPrints                                    |
-| `repository_item`              | Membaca abstrak, penulis, dan label pembatasan akses per file                  |
-| `repository_oai`               | Mengakses enam operasi OAI-PMH, termasuk pagination dengan token               |
-| `pdf_read`                     | Membaca teks PDF publik per halaman beserta tautan kutipan dan kelanjutan teks |
-| `auth_status`                  | Memeriksa keberadaan sesi Portal lokal tanpa menampilkan nilai cookie          |
-| `writing_rules`                | Memuat aturan dan saran untuk abstrak atau BAB I                               |
-| `writing_structure`            | Menampilkan template dan konteks yang masih diperlukan                         |
-| `writing_workflow`             | Memandu penulisan, peninjauan, dan revisi dengan rubrik semantik               |
-| `writing_validate`             | Memeriksa Markdown dan melaporkan temuan per aturan                            |
-| `writing_document_constraints` | Memuat constraint dan profil tata letak DOCX                                   |
-| `writing_validate_document`    | Membandingkan hasil pengamatan DOCX dengan profil                              |
-
-## Persyaratan
-
-| Perangkat                                                                   | Status     | Kegunaan                                                                                                     |
-| --------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
-| [Node.js](https://nodejs.org/en/download) 22.22 atau lebih baru beserta npm | Wajib      | Menjalankan server MCP dan memasang paket. Node.js 24 disarankan karena termasuk versi yang diuji.           |
-| OpenCode, Claude Code, atau Codex                                           | Pilih satu | Harness AI yang menjalankan MCP. Akun atau provider model pada harness harus sudah dikonfigurasi.            |
-| Chrome, Chromium, atau Microsoft Edge                                       | Opsional   | Dibutuhkan untuk `mercy login` yang menyimpan sesi Portal; memerlukan desktop grafis.                        |
-| curl                                                                        | Opsional   | Dibutuhkan jika memilih installer curl. Instalasi npm langsung dapat digunakan tanpa curl.                   |
-| Git                                                                         | Opsional   | Dibutuhkan untuk clone source atau pengembangan. Instalasi npm dan tarball GitHub dapat digunakan tanpa Git. |
-
-Pencarian publik dan pembacaan PDF publik dapat berjalan tanpa browser atau login Portal. Akses HTTPS ke layanan kampus dibutuhkan saat menggunakan tool; instalasi memerlukan akses ke npm dan, untuk metode GitHub/curl, GitHub.
-
-### Memasang harness
-
-Pasang salah satu harness sesuai sistem operasi Anda, lalu pastikan perintahnya tersedia di terminal:
-
-| Harness     | Panduan instalasi resmi                                              | Perintah pemeriksaan |
-| ----------- | -------------------------------------------------------------------- | -------------------- |
-| OpenCode    | [Instalasi OpenCode](https://opencode.ai/docs/#install)              | `opencode --version` |
-| Claude Code | [Instalasi Claude Code](https://code.claude.com/docs/en/setup)       | `claude --version`   |
-| Codex       | [Panduan awal Codex](https://developers.openai.com/codex/quickstart) | `codex --version`    |
-
-Ketiga harness tidak perlu dipasang sekaligus. Jalankan MCP dan harness dalam environment yang sama, misalnya sama-sama Windows native atau sama-sama WSL.
-
-### Dependensi yang dipasang otomatis
-
-Saat memasang `mcp-mercy`, npm ikut memasang SDK MCP, parser HTML/XML/Markdown, PDF.js untuk ekstraksi teks, serta `playwright-core` untuk alur login. Pengguna tidak perlu memasang library tersebut satu per satu atau memasang alat pembaca PDF terpisah.
-
-Gunakan instalasi npm standar agar dependensi opsional PDF.js ikut tersedia. Browser untuk login dipasang secara terpisah; `playwright-core` tidak mengunduh Chrome/Chromium secara otomatis. OCR belum disediakan.
-
-Periksa Node.js dan npm sebelum melanjutkan:
-
-```bash
-node --version
-npm --version
-```
-
-## Instalasi
-
-Instalasi dari npm, berlaku pada Linux, macOS, dan Windows:
+Gunakan Node.js 22.22.0 atau lebih baru beserta npm. Node.js 24 juga telah diuji. Perintah yang sama bisa dipakai untuk pemasangan baru dan pembaruan di Linux, macOS, dan Windows.
 
 ```bash
 npm install --global mcp-mercy@latest
 mercy --version
 ```
 
-Alternatif curl untuk Linux/macOS:
+Academic Writing dan DOCX tersedia mulai versi `1.2.0`. Periksa versi registry dengan `npm view mcp-mercy@latest version`. Muat ulang klien MCP setelah memperbarui instalasi agar sesi berikutnya menjalankan versi baru.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/kiryuken/mcp-mercy/main/scripts/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-mercy --help
-```
+Pasang salah satu klien MCP dan jalankan di environment yang sama dengan Node.js, misalnya keduanya pada Windows native atau keduanya pada WSL. Akses internet dibutuhkan ketika memasang paket dan menelusuri sumber kampus. Browser grafis hanya diperlukan untuk alur login Portal opsional.
 
-Installer PowerShell, instalasi dari checkout lokal, pembaruan, dan penghapusan dijelaskan di [panduan instalasi](docs/installation.md).
+[Unduh Node.js](https://nodejs.org/en/download) · [Installer alternatif, pembaruan, dan penghapusan](docs/installation.md)
 
-Academic Writing, termasuk profil dan validasi DOCX, memerlukan versi `1.2.0` atau lebih baru. Versi ini juga menyertakan `pdf_read`. Jalankan perintah instalasi yang sama untuk memperbarui paket. Periksa versi registry dengan `npm view mcp-mercy@latest version` dan versi terpasang dengan `mercy --version`. Instalasi source GitHub dan curl memakai branch `main` repositori ini. [Paket mcp-mercy di npm](https://www.npmjs.com/package/mcp-mercy)
+### Sambungkan ke klien MCP
 
-## Konfigurasi klien MCP
+`mercy config` mencetak konfigurasi dengan path absolut Node.js dan CLI. Tambahkan konfigurasi yang dihasilkan ke klien Anda.
 
-Pilih harness yang dipakai setelah instalasi:
+| Klien        | Perintah                     | Panduan                                         |
+| ------------ | ---------------------------- | ----------------------------------------------- |
+| OpenCode 1.x | `mercy config opencode`      | [Konfigurasi](docs/installation.md#opencode)    |
+| OpenCode V2  | `mercy config opencode --v2` | [Konfigurasi](docs/installation.md#opencode-v2) |
+| Claude Code  | `mercy config claude`        | [Konfigurasi](docs/installation.md#claude-code) |
+| Codex        | `mercy config codex`         | [Konfigurasi](docs/installation.md#codex)       |
 
-| Harness      | Konfigurasi sesuai lokasi instalasi | Panduan                                         |
-| ------------ | ----------------------------------- | ----------------------------------------------- |
-| OpenCode 1.x | `mercy config opencode`             | [OpenCode](docs/installation.md#opencode)       |
-| OpenCode V2  | `mercy config opencode --v2`        | [OpenCode V2](docs/installation.md#opencode-v2) |
-| Claude Code  | `mercy config claude`               | [Claude Code](docs/installation.md#claude-code) |
-| Codex        | `mercy config codex`                | [Codex](docs/installation.md#codex)             |
+Perintah server adalah `mercy serve`. Server menunggu pesan MCP di stdin dan mengirim respons melalui stdout. Binary `mcp-mercy` juga tersedia. [Contoh konfigurasi klien](examples/)
 
-`mercy config` mencetak konfigurasi dengan path absolut Node.js dan CLI lokal. Salin atau gabungkan hasilnya ke konfigurasi harness; perintah ini tidak mengubah file konfigurasi Anda. Cara ini juga menghindari masalah PATH dan shim npm pada aplikasi desktop atau Windows.
+## Dari penelusuran literatur ke dokumen
 
-Jalankan server secara langsung bila diperlukan:
+### 1. Temukan sumber dan baca bukti
 
-```bash
-mercy serve
-```
+Mulai dari `catalog_fields` jika Anda perlu mengetahui filter untuk jurnal, tugas akhir, buku, penelitian, artikel, atau e-book. Gunakan `catalog_search` dan `catalog_item` untuk hasil serta detail katalog.
 
-Server memakai stdio dan menunggu pesan MCP di stdin tanpa banner stdout. Binary `mcp-mercy` tetap tersedia untuk kompatibilitas. Contoh konfigurasi statis tersedia di [examples/](examples/).
-
-## Contoh penggunaan
-
-Temukan nama filter terlebih dahulu:
+Untuk UMB Repository, cari record dengan `repository_search`, ambil metadata, abstrak, dan daftar file melalui `repository_item`, lalu baca halaman dari PDF publik dengan `pdf_read`. `repository_oai` menyediakan akses OAI-PMH untuk penelusuran metadata dan batch record.
 
 ```text
-catalog_fields(collection="tugas_akhir")
-catalog_search(collection="tugas_akhir", filters={"Judul_Skripsi1":"artificial"}, limit=5)
-catalog_item(collection="tugas_akhir", id="0000095312")
-repository_search(query="artificial intelligence", page=0, limit=5)
-repository_item(eprintId="104728")
-pdf_read(url="https://repository.mercubuana.ac.id/104728/1/Cover.pdf", page=1, maxPages=3)
-repository_oai(verb="Identify")
-repository_oai(verb="ListRecords", metadataPrefix="oai_dc", limit=100)
+repository_search(query="rule-based chatbot", limit=6)
+repository_item(eprintId="104934")
+pdf_read(url="https://repository.mercubuana.ac.id/104934/1/Cover.pdf", page=10, maxPages=1)
 ```
 
-ID pada contoh berasal dari record publik dan ketersediaannya dapat berubah. Parameter lengkap dan format hasil dijelaskan di [referensi tool](docs/tools.md).
+Contoh memakai record publik. Periksa ulang file dari `repository_item` jika ketersediaannya berubah. `pdf_read` mengembalikan teks, nomor halaman fisik, tautan `citation`, dan SHA-256. Simpan tautan halaman untuk mendukung klaim. Jika `next` tersedia, teruskan dengan URL PDF yang sama serta `page` dan `pageOffset` dari `next`.
 
-## Menyusun abstrak dan BAB I
+### 2. Susun dan periksa naskah
 
-Minta klien MCP memuat `writing_rules` sebelum menyusun draf. Gunakan `writing_structure` dan `writing_workflow` untuk memilih template dan melengkapi konteks. Jalankan `writing_validate` pada Markdown dan gunakan rubrik yang dikembalikan untuk meninjau kalimat, transisi, pengantar bab, dan dukungan sumber. [Panduan Academic Writing](docs/academic-writing.md)
+1. Muat `writing_rules` untuk abstrak atau BAB I. Gunakan `includeProposed: true` untuk melihat aturan usulan.
+2. Panggil `writing_structure` untuk memilih template abstrak proposal, abstrak final, atau BAB I. Lengkapi konteks penelitian yang diminta.
+3. Gunakan `writing_workflow` dalam mode `draft`, `review`, atau `revise`. Klien menggunakan aturan, template, dan bukti yang sudah dibaca untuk menyusun draf.
+4. Jalankan `writing_validate` pada Markdown. Gunakan `isComplete: true` untuk bagian yang lengkap. Tool memeriksa antara lain format istilah, paragraf pengantar BAB I, dan kesamaan jumlah identifikasi permasalahan dengan pertanyaan penelitian. Klien meninjau kejelasan dan dukungan sumber melalui rubrik semantik.
 
-Untuk keluaran Word, muat profil format sebelum ekspor dan periksa dokumen hasilnya. [Panduan constraint DOCX](docs/document-constraints.md)
+```text
+writing_rules(section="abstract", includeProposed=true)
+writing_structure(section="abstract", researchStage="proposal")
+writing_workflow(section="chapter_1", mode="draft", researchStage="proposal", outputFormat="docx")
+```
 
-## Membaca publikasi untuk riset
+Pakai hasil yang sudah tersedia untuk abstrak final. Cantumkan informasi yang belum tersedia saat menyusun proposal atau meninjau draf. [Panduan Academic Writing](docs/academic-writing.md)
 
-Gunakan `repository_search` dan `repository_item` untuk menemukan tautan file, lalu panggil `pdf_read` pada PDF publik yang relevan. Hasilnya menyediakan teks, nomor halaman fisik, tautan `citation`, serta SHA-256 dokumen agar sumber dapat ditelusuri.
+### 3. Ekspor dan validasi DOCX
 
-Pembacaan dibatasi per respons. Jika `next` berisi nilai, panggil kembali dengan URL yang sama serta `page` dan `pageOffset` dari `next`. Kelanjutan dapat berada di tengah halaman sehingga teks tidak dilewati ketika batas karakter tercapai.
+Gunakan `outputFormat: "docx"` pada `writing_workflow`. Workflow meminta klien menyiapkan pedoman format sebelum ekspor, memeriksa hasil, lalu menyerahkan file `.docx` sebagai lampiran atau tautan yang bisa dibuka pengguna.
 
-Tool menerima URL HTTPS dari `repository.mercubuana.ac.id` dan `digilib.mercubuana.ac.id`. Unduhan maksimal 20 MiB; file dibaca di memori tanpa disimpan ke disk. PDF dengan password atau akses HTTP 401/403 dilaporkan sebagai error. Halaman tanpa teks ditandai `textAvailable: false`; OCR belum tersedia.
+`writing_document_constraints` menyediakan **116 pengaturan dalam 11 kelompok** yang mencakup halaman, tipografi, paragraf, heading, abstrak, header dan footer, tabel, gambar, sitasi, elemen otomatis, serta pemeriksaan kualitas. Isi profil berdasarkan pedoman pengguna. Gunakan `profile.document` untuk pengaturan dokumen dan `profile.sections` untuk variasi per bagian, misalnya angka Romawi di abstrak dan angka Arab mulai BAB I.
+
+Klien yang mendukung ekspor Word menerapkan profil ketika membuat DOCX. Setelah membaca file atau hasil render, klien mengirim nilai yang diamati ke `writing_validate_document`. Pemeriksaan yang belum memiliki pengamatan dilaporkan sebagai `not_evaluated`.
+
+Contoh argumen `writing_validate_document` dengan margin kiri dalam milimeter
+
+```json
+{
+  "profile": {
+    "document": {
+      "pageSetup": { "paperSize": "A4", "leftMargin": { "min": 29.95, "max": 30.05 } }
+    },
+    "sections": {
+      "abstract": { "headerFooterPagination": { "romanPageNumbers": true } },
+      "chapter_1": {
+        "headerFooterPagination": { "arabicPageNumbers": true, "pageNumberRestart": 1 }
+      }
+    }
+  },
+  "observed": {
+    "document": { "pageSetup": { "paperSize": "A4", "leftMargin": 30.01 } },
+    "sections": {
+      "abstract": { "headerFooterPagination": { "romanPageNumbers": true } },
+      "chapter_1": {
+        "headerFooterPagination": { "arabicPageNumbers": true, "pageNumberRestart": 1 }
+      }
+    }
+  }
+}
+```
+
+Contoh instruksi yang bisa dikirim ke klien MCP
+
+> Gunakan MCP Mercy untuk mencari sumber tentang chatbot layanan akademik. Baca halaman PDF yang mendukung klaim, lalu buat draf abstrak proposal dan BAB I. Terapkan profil DOCX dari pedoman yang saya berikan, periksa isi dan hasil ekspornya, lalu berikan file Word yang bisa saya buka.
+
+[Panduan constraint DOCX, satuan, dan status validasi](docs/document-constraints.md)
+
+## Daftar tool
+
+| Tool                           | Kegunaan                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `catalog_fields`               | Membaca nama field, nilai awal, dan pilihan filter katalog               |
+| `catalog_search`               | Mencari jurnal, tugas akhir, buku, penelitian, artikel, dan e-book       |
+| `catalog_item`                 | Membaca detail tugas akhir atau buku berdasarkan ID                      |
+| `repository_search`            | Mencari metadata dan tautan dokumen EPrints                              |
+| `repository_item`              | Membaca abstrak, penulis, dan label pembatasan akses per file            |
+| `repository_oai`               | Mengakses enam operasi OAI-PMH dan batch lanjutan dengan token           |
+| `pdf_read`                     | Membaca teks PDF publik per halaman, tautan kutipan, dan kelanjutan teks |
+| `auth_status`                  | Memeriksa keberadaan sesi Portal lokal tanpa menampilkan nilai cookie    |
+| `writing_rules`                | Memuat aturan dan usulan untuk abstrak atau BAB I                        |
+| `writing_structure`            | Menampilkan template dan konteks yang masih diperlukan                   |
+| `writing_workflow`             | Memandu penulisan, peninjauan, revisi, dan penyerahan hasil              |
+| `writing_validate`             | Memeriksa Markdown dan melaporkan temuan per aturan                      |
+| `writing_document_constraints` | Memuat katalog constraint, skema kelompok, dan profil tata letak DOCX    |
+| `writing_validate_document`    | Membandingkan pengamatan dari DOCX atau hasil render dengan profil       |
+
+[Referensi parameter, contoh panggilan, dan format respons](docs/tools.md)
 
 ## Login Portal opsional
 
-Pencarian katalog dan repository tidak memerlukan sesi Portal. Utilitas login membantu menyimpan sesi browser secara lokal untuk diperiksa dengan `auth_status`:
+Pencarian katalog, repository, dan PDF publik tersedia tanpa sesi Portal. Gunakan perintah ini untuk membuka browser login atau memeriksa sesi yang tersimpan.
 
 ```bash
 mercy login
-```
-
-CLI menampilkan tautan Portal dan mencoba membuka browser yang didukung pada Linux, macOS, atau Windows. Selesaikan login dan CAPTCHA secara manual, lalu tekan Enter di terminal. State browser disimpan di `~/.mcp-mercy/portal-state.json` dengan izin `0600` pada sistem POSIX. File dapat berisi cookie dan local storage; perlakukan sebagai kredensial.
-
-Jika browser gagal dibuka, CLI mencoba browser bawaan dan tetap menyediakan tautan login. Login melalui tautan/browser bawaan tidak menyalin sesi browser tersebut ke MCP. Pasang browser yang didukung atau set `MERCUBUANA_CHROME`, lalu ulangi `mercy login` untuk menyimpan sesi.
-
-```bash
 mercy login --url
 mercy status
 ```
 
-Sesi Portal tidak dikirim dalam permintaan katalog atau repository dan tidak membuka akses PDF yang dibatasi oleh akun EPrints. `auth_status` hanya memeriksa state lokal; `loggedIn: null` berarti sesi tersedia tetapi login belum diverifikasi ke Portal. Detail konfigurasi dan migrasi sesi lama tersedia di [panduan konfigurasi](docs/configuration.md).
+Selesaikan login dan CAPTCHA di browser, lalu tekan Enter pada terminal `mercy login`. State disimpan di `~/.mcp-mercy/portal-state.json` dengan izin `0600` pada POSIX. File tersebut dapat berisi kredensial sesi. Untuk pemilihan browser dan lokasi state, lihat [panduan konfigurasi](docs/configuration.md).
 
-## Pengujian
+## Cakupan dan akses
 
-Perintah berikut ditujukan untuk pengembang dan dijalankan dari checkout source:
+- `pdf_read` menerima URL HTTPS dari `repository.mercubuana.ac.id` dan `digilib.mercubuana.ac.id` dengan unduhan maksimal 20 MiB. Halaman tanpa teks yang dapat diekstrak ditandai lewat `textAvailable: false`. Verifikasi kutipan terhadap halaman asli, terutama untuk tabel, kolom, dan rumus.
+- `repository_item` melaporkan label akses yang terlihat pada setiap file. Nilai `restricted: null` berarti akses masih perlu diperiksa. `auth_status` memeriksa sesi Portal lokal. Akses PDF mengikuti izin pada repository.
+- Pencarian repository mengikuti halaman sumber yang biasanya berisi 20 record. `limit` membatasi hasil lokal. Pada OAI-PMH, gunakan `resumptionToken` untuk melanjutkan setelah satu batch sumber.
+- Aturan penulisan mencakup abstrak dan BAB I. Pedoman institusional, evaluasi semantik, dan persetujuan draf ditentukan pengguna atau pembimbing.
+- Struktur HTML dan ketersediaan layanan kampus dapat berubah. MCP melaporkan respons bermasalah atau struktur utama yang gagal dikenali.
+
+## Pengembangan
 
 ```bash
+npm ci
 npm run check
 npm run test:coverage
 npm run test:pack
 npm run test:live
 ```
 
-`check` menjalankan lint, pemeriksaan format, dan pengujian offline. Pengujian live terpisah karena membutuhkan jaringan dan bergantung pada layanan kampus. Keduanya menggunakan assertion; kegagalan menghasilkan exit code nonzero.
-
-GitHub Actions dikonfigurasi untuk pemeriksaan offline, coverage, audit dependensi, dan validasi paket pada Node.js 22 serta 24 di Linux, macOS, dan Windows. Pengujian live dapat dijalankan manual dari tab Actions. Lihat [strategi pengujian](docs/testing.md) dan [hasil QA versi 1.1.0](docs/qa-report.md).
-
-## Struktur proyek
+`check` mencakup lint, format, dan tes offline. `test:pack` memasang paket hasil build di luar checkout dan memeriksa tool melalui stdio. `test:live` menguji layanan kampus secara terpisah. GitHub Actions menjalankan pemeriksaan pada Node.js 22 dan 24 di Linux, macOS, dan Windows.
 
 ```text
-mcp-mercy/
-  bin/                  CLI mercy, entry point server, dan utilitas login
-  src/                  Implementasi MCP, HTTP, parser, validasi, dan sesi
-    writing/            Ruleset, template, workflow, dan validator Markdown
-  scripts/              Installer curl/POSIX dan PowerShell
-  test/
-    fixtures/           HTML/XML/PDF sintetis untuk pengujian offline
-    live/               Pengujian layanan kampus melalui klien MCP stdio
-    *.test.mjs          Pengujian unit, integrasi, dan CLI
-  docs/                 Konfigurasi, referensi tool, pengujian, dan laporan QA
-  examples/             Contoh konfigurasi klien
-  .github/workflows/    CI dan pengujian live manual
+bin/                       CLI dan entry point server
+src/                       Riset, HTTP, parsing, dan autentikasi
+src/writing/                Aturan, template, dan validasi naskah
+src/writing/document/       Profil dan validasi tata letak DOCX
+test/                      Unit, integrasi MCP, instalasi, dan layanan live
+docs/                      Instalasi, konfigurasi, dan referensi tool
+examples/                  Konfigurasi klien MCP
 ```
 
-## Batasan
-
-- Struktur HTML kampus dapat berubah. Halaman pembatasan akses, respons kosong, atau struktur utama yang tidak dikenali dilaporkan sebagai error.
-- Detail tugas akhir dapat hanya menampilkan sebagian metadata. Gunakan hasil pencarian ketika halaman detail tidak lengkap.
-- `repository_item` membaca label pembatasan file dari HTML. Nilai `restricted: null` berarti akses belum diverifikasi; `pdf_read` melakukan permintaan terpisah untuk membaca dokumen publik.
-- Ekstraksi PDF dapat mengubah tata letak tabel, kolom, dan rumus. Verifikasi kutipan terhadap halaman PDF asli; scan memerlukan OCR yang belum disediakan.
-- `limit` membatasi output lokal. Pencarian repository mengikuti halaman sumber yang biasanya berisi 20 hasil. Token OAI melanjutkan setelah seluruh batch sumber; periksa `truncated` sebelum melanjutkan.
-- Tidak ada crawler, retry otomatis, cache, atau pembatas laju global. Jalankan permintaan secara wajar dan ikuti ketentuan perpustakaan.
-
-## Kontribusi dan lisensi
-
-Panduan pengembangan tersedia di [CONTRIBUTING.md](CONTRIBUTING.md). Penanganan informasi sensitif dijelaskan di [SECURITY.md](SECURITY.md), dan perubahan dicatat di [CHANGELOG.md](CHANGELOG.md).
-
-Kode proyek menggunakan [lisensi ISC](LICENSE). Hak atas metadata, dokumen, dan layanan sumber tetap berada pada pemiliknya.
+[Strategi pengujian](docs/testing.md) · [Kontribusi](CONTRIBUTING.md) · [Keamanan](SECURITY.md) · [Lisensi ISC](LICENSE)
