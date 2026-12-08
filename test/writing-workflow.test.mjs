@@ -84,3 +84,23 @@ test("abstract workflow without a stage asks for confirmation and connects the c
   const result = writingWorkflow({ section: "abstract", mode: "draft" });
   assert.match(result.steps[3].sectionInstruction, /Konfirmasi.*BAB I/);
 });
+
+test("DOCX workflow loads layout requirements, validates the document, and requests a direct Word file", () => {
+  const { outputFormat, steps, deliverable } = writingWorkflow({
+    section: "chapter_1",
+    mode: "draft",
+    outputFormat: "docx",
+  });
+  assert.equal(outputFormat, "docx");
+  assert.equal(steps[0].tool, "writing_rules");
+  assert.equal(steps[2].tool, "writing_document_constraints");
+  assert.ok(steps.findIndex(({ tool }) => tool === "writing_validate") > 2);
+  assert.equal(steps.at(-1).tool, "writing_validate_document");
+  assert.match(steps.at(-1).action, /hasil render/);
+  assert.match(steps.at(-1).action, /serahkan file \.docx/);
+  assert.deepEqual(deliverable, {
+    type: "file",
+    extension: ".docx",
+    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  });
+});

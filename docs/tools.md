@@ -153,7 +153,7 @@ Input `section` wajib. `researchStage` dan `context` opsional. Respons menyediak
 
 ### `writing_workflow`
 
-Input `section` dan `mode` wajib. Nilai `mode` adalah `draft`, `review`, atau `revise`. `researchStage`, `context`, dan `revisionLimit` opsional. `revisionLimit` menerima integer `1`–`10` dan default `3`. Respons menyediakan `steps`, `semanticRubric`, `evidence`, `integrity`, dan `qualityGate`. Klien mengatur sendiri urutan panggilan serta batas putaran revisinya.
+Input `section` dan `mode` wajib. Nilai `mode` adalah `draft`, `review`, atau `revise`. `researchStage`, `context`, `revisionLimit`, dan `outputFormat` opsional. Gunakan `outputFormat: "docx"` untuk langkah profil dan pemeriksaan format Word serta `deliverable` yang menentukan file `.docx` untuk diserahkan klien. Nilai `markdown` juga didukung. `revisionLimit` menerima integer `1`–`10` dan default `3`. Respons menyediakan `steps`, `semanticRubric`, `evidence`, `integrity`, dan `qualityGate`. Klien mengatur sendiri urutan panggilan serta batas putaran revisinya.
 
 Konteks untuk struktur dan workflow menerima field opsional berikut:
 
@@ -198,3 +198,11 @@ Batas pemeriksaan Markdown:
 - Pemeriksaan rujukan mengenali beberapa tanda numerik, catatan kaki, dan pola nama–tahun. Klien menilai klaim dan mengikuti sumber untuk memeriksa dukungan bukti.
 
 Gunakan teks Markdown sebagai input. Konfirmasi ketentuan institusional, kesesuaian isi, dan keputusan akhir dengan pengguna atau dosen.
+
+### `writing_document_constraints`
+
+Panggil tanpa argumen untuk mengambil katalog, atau kirim `category` dan `profile`. Respons memuat `constraintsVersion`, `categories`, `totalConstraints`, `profile`, dan `configuredCount`.
+
+### `writing_validate_document`
+
+Kirim `profile` dan `observed`. Respons membandingkan setiap nilai yang dikonfigurasi pada lingkup dokumen dan bagian. Periksa `status`, `findings`, dan `summary`. [Kontrak profil dan cara mengamati hasil DOCX](document-constraints.md)

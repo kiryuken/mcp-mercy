@@ -22,7 +22,7 @@ async function connect(t) {
   return client;
 }
 
-test("MCP initializes with mcp-mercy identity and advertises twelve read-only tools", async (t) => {
+test("MCP initializes with mcp-mercy identity and advertises fourteen read-only tools", async (t) => {
   const client = await connect(t);
   assert.equal(client.getServerVersion().name, "mcp-mercy");
   const { tools } = await client.listTools();
@@ -35,9 +35,11 @@ test("MCP initializes with mcp-mercy identity and advertises twelve read-only to
     "repository_item",
     "repository_oai",
     "repository_search",
+    "writing_document_constraints",
     "writing_rules",
     "writing_structure",
     "writing_validate",
+    "writing_validate_document",
     "writing_workflow",
   ]);
   for (const tool of tools) {
@@ -238,4 +240,44 @@ test("MCP writing tools reject unsupported sections and invalid inputs", async (
     const result = await client.callTool({ name, arguments: args });
     assert.equal(result.isError, true);
   }
+});
+
+test("MCP advertises DOCX profiles and validates observed settings without network access", async (t) => {
+  mockFetch(t, []);
+  const client = await connect(t);
+  const { tools } = await client.listTools();
+  for (const name of ["writing_document_constraints", "writing_validate_document"]) {
+    const tool = tools.find((tool) => tool.name === name);
+    assert.equal(tool.annotations.openWorldHint, false);
+    assert.ok(JSON.stringify(tool.inputSchema).length < 10000);
+  }
+  const profile = {
+    document: { pageSetup: { leftMargin: { min: 30 } }, automaticElements: { hyperlinks: true } },
+  };
+  const catalog = await client.callTool({
+    name: "writing_document_constraints",
+    arguments: { category: "pageSetup", profile },
+  });
+  assert.equal(catalog.structuredContent.configuredCount, 2);
+  assert.equal(catalog.structuredContent.totalConstraints, 116);
+  assert.deepEqual(JSON.parse(catalog.content[0].text), catalog.structuredContent);
+
+  const result = await client.callTool({
+    name: "writing_validate_document",
+    arguments: {
+      profile: catalog.structuredContent.profile,
+      observed: {
+        document: { pageSetup: { leftMargin: 29.9 }, automaticElements: { hyperlinks: true } },
+      },
+    },
+  });
+  assert.notEqual(result.isError, true);
+  assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
+  assert.equal(result.structuredContent.status, "fail");
+
+  const invalid = await client.callTool({
+    name: "writing_document_constraints",
+    arguments: { profile: { document: { pageSetup: { leftMargin: { min: 30, max: 20 } } } } },
+  });
+  assert.equal(invalid.isError, true);
 });

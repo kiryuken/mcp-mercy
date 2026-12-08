@@ -133,6 +133,7 @@ export const writingStructureSchema = z.strictObject({
 export const writingWorkflowSchema = writingStructureSchema.extend({
   mode: z.enum(["draft", "review", "revise"]),
   revisionLimit: z.number().int().min(1).max(10).default(3),
+  outputFormat: z.enum(["markdown", "docx"]).optional(),
 });
 export const writingValidateSchema = z.strictObject({
   section: writingSection,
@@ -149,3 +150,8 @@ export const writingValidateSchema = z.strictObject({
     })
     .optional(),
 });
+
+export {
+  writingDocumentConstraintsSchema,
+  writingValidateDocumentSchema,
+} from "./writing/document/constraints.mjs";

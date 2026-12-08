@@ -74,7 +74,7 @@ test(
     try {
       await client.connect(transport);
       assert.equal(client.getServerVersion().version, version);
-      assert.equal((await client.listTools()).tools.length, 12);
+      assert.equal((await client.listTools()).tools.length, 14);
       const call = (name, args) => client.callTool({ name, arguments: args });
 
       const rules = await call("writing_rules", { section: "chapter_1" });
@@ -86,13 +86,30 @@ test(
       );
       const chapter = await call("writing_structure", { section: "chapter_1" });
       assert.match(chapter.structuredContent.templates[0].markdown, /BAB I/);
-      const workflow = await call("writing_workflow", { section: "abstract", mode: "draft" });
+      const workflow = await call("writing_workflow", {
+        section: "abstract",
+        mode: "draft",
+        outputFormat: "docx",
+      });
       assert.equal(workflow.structuredContent.steps[0].tool, "writing_rules");
+      assert.equal(workflow.structuredContent.deliverable.extension, ".docx");
+      assert.equal(workflow.structuredContent.steps.at(-1).tool, "writing_validate_document");
       const validation = await call("writing_validate", {
         section: "abstract",
         content: "Tulisan menggunakan machine learning.",
       });
       assert.equal(validation.structuredContent.status, "violations_found");
+      const profile = {
+        document: { pageSetup: { paperSize: "A4" } },
+      };
+      const constraints = await call("writing_document_constraints", { profile });
+      assert.equal(constraints.structuredContent.totalConstraints, 116);
+      const layout = await call("writing_validate_document", {
+        profile: constraints.structuredContent.profile,
+        observed: { document: { pageSetup: { paperSize: "Letter" } } },
+      });
+      assert.equal(layout.structuredContent.status, "fail");
+      assert.equal(layout.structuredContent.findings[0].key, "paperSize");
 
       for (const [asset, tool, section] of [
         ["templates/chapter-01.md", "writing_structure", "chapter_1"],

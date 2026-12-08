@@ -30,7 +30,7 @@ Kasus utama yang diuji:
 
 ## Integrasi MCP
 
-`test/server.test.mjs` menghubungkan SDK client dan server melalui `InMemoryTransport`. Tes memeriksa identitas, daftar tool, input schema, respons teks dan terstruktur, penanganan error, dan pemanggilan kedua belas tool. Integrasi `pdf_read` menggunakan unduhan simulasi dengan bytes PDF sintetis yang benar-benar diekstrak oleh worker PDF.js.
+`test/server.test.mjs` menghubungkan SDK client dan server melalui `InMemoryTransport`. Tes memeriksa identitas, daftar tool, input schema, respons teks dan terstruktur, penanganan error, dan pemanggilan keempat belas tool. Integrasi `pdf_read` menggunakan unduhan simulasi dengan bytes PDF sintetis yang benar-benar diekstrak oleh worker PDF.js.
 
 `test/stdio.test.mjs` menjalankan entry point server sebagai subprocess dari working directory lain. Tes melakukan handshake, daftar tool, pemanggilan `auth_status`, dan penutupan klien. Tes juga memeriksa kegagalan login CLI pada terminal noninteraktif.
 
@@ -40,7 +40,9 @@ Kasus utama yang diuji:
 
 Tes Academic Writing memeriksa ruleset dan alias, pemisahan saran dari aturan wajib, template proposal dan final, serta penilaian Markdown dengan cakupan dan lokasi temuan. Contoh tes bersifat sintetis.
 
-`npm run test:pack` membuat tarball, memasangnya ke prefix sementara, dan memulai CLI yang terpasang dari direktori lain. Tes memanggil keempat tool penulisan, memeriksa versi dan asset, lalu menonaktifkan asset di instalasi sementara untuk memastikan error dilaporkan dengan jelas.
+`npm run test:pack` membuat tarball, memasangnya ke prefix sementara, dan memulai CLI yang terpasang dari direktori lain. Tes memanggil keenam tool penulisan, memeriksa versi dan asset, lalu menonaktifkan asset di instalasi sementara untuk memastikan error dilaporkan dengan jelas.
+
+Tes constraint DOCX memeriksa seluruh kelompok katalog, validasi tipe, profil antarbagian, batas numerik, serta kondisi nilai berbeda, belum diamati, atau belum dikonfigurasi.
 
 ## Coverage
 

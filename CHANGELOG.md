@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 ### Ditambahkan
 
+- Katalog 116 constraint DOCX dalam 11 kelompok, dengan profil dokumen dan bagian serta validasi hasil pengamatan dari klien.
+- Workflow dengan keluaran DOCX memandu pengisian profil, pemeriksaan hasil ekspor, dan penyerahan file Word langsung kepada pengguna.
 - Empat tool Academic Writing untuk aturan, template, workflow, dan pemeriksaan Markdown pada abstrak proposal, abstrak final, serta BAB I.
 - Ruleset `1.0.0` dengan status persetujuan, alias aturan global, pemeriksaan format dan jumlah masalah–pertanyaan, serta rubrik semantik untuk klien.
 - Pengujian instalasi tarball npm melalui CLI dan transport MCP stdio di luar checkout proyek.
@@ -13,7 +15,7 @@
 
 ### Diubah
 
-- Versi source disiapkan menjadi `1.2.0`, mencakup Academic Writing dan perubahan pembacaan PDF yang sebelumnya disiapkan untuk `1.1.0`.
+- Perbarui versi CLI dan server menjadi `1.2.0`.
 - Metadata `repository_item` mengarahkan pembacaan file publik ke `pdf_read`.
 
 ### Diperbaiki
@@ -23,7 +25,7 @@
 
 ### Dokumentasi
 
-- Tambahkan panduan Academic Writing serta perintah instalasi dan pembaruan ke versi npm terbaru.
+- Tambahkan panduan Academic Writing, constraint DOCX, serta perintah instalasi dan pembaruan dari registry npm.
 
 ## 1.0.0 - 2026-11-02
 

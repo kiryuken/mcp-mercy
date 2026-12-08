@@ -6,7 +6,7 @@ Repositori resmi proyek: [kiryuken/mcp-mercy](https://github.com/kiryuken/mcp-me
 
 Paket [`mcp-mercy`](https://www.npmjs.com/package/mcp-mercy) didistribusikan melalui registry npm. Instalasi GitHub/curl memakai branch `main` repositori publik; checkout lokal juga dapat dipakai untuk pengembangan.
 
-Academic Writing tersedia mulai `1.2.0`, bersama tool pembacaan PDF publik `pdf_read`. Periksa versi registry dengan `npm view mcp-mercy version`. Jika perubahan yang dibutuhkan belum dirilis, instal dari checkout source terbaru.
+Academic Writing, termasuk profil dan validasi DOCX, tersedia mulai `1.2.0` bersama tool pembacaan PDF publik `pdf_read`. Periksa versi registry dengan `npm view mcp-mercy@latest version`. Jika versi yang dibutuhkan masih dalam peninjauan, instal dari checkout yang memuat perubahan tersebut.
 
 ## Persyaratan
 

@@ -6,9 +6,11 @@ import { repositoryItem, repositorySearch } from "./repository.mjs";
 import { repositoryOai } from "./oai.mjs";
 import { readPdf } from "./pdf.mjs";
 import {
+  writingDocumentConstraints,
   writingRules,
   writingStructure,
   writingValidate,
+  writingValidateDocument,
   writingWorkflow,
 } from "./writing/index.mjs";
 import {
@@ -19,9 +21,11 @@ import {
   repositoryItemSchema,
   repositorySearchSchema,
   pdfReadSchema,
+  writingDocumentConstraintsSchema,
   writingRulesSchema,
   writingStructureSchema,
   writingValidateSchema,
+  writingValidateDocumentSchema,
   writingWorkflowSchema,
 } from "./schemas.mjs";
 
@@ -104,6 +108,20 @@ export function createServer() {
       "Periksa draf Markdown abstrak atau BAB I dan lihat aturan yang perlu ditinjau secara semantik.",
       writingValidateSchema,
       writingValidate,
+      false,
+    ],
+    [
+      "writing_document_constraints",
+      "Muat katalog constraint DOCX dan validasi konfigurasi profil dokumen serta bagian.",
+      writingDocumentConstraintsSchema,
+      writingDocumentConstraints,
+      false,
+    ],
+    [
+      "writing_validate_document",
+      "Bandingkan profil DOCX dengan nilai yang diamati klien dari dokumen atau hasil render.",
+      writingValidateDocumentSchema,
+      writingValidateDocument,
       false,
     ],
   ];

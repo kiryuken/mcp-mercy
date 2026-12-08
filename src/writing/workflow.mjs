@@ -86,7 +86,14 @@ export function writingStructure({ section, researchStage, context }) {
   };
 }
 
-export function writingWorkflow({ section, mode, researchStage, context, revisionLimit = 3 }) {
+export function writingWorkflow({
+  section,
+  mode,
+  researchStage,
+  context,
+  revisionLimit = 3,
+  outputFormat,
+}) {
   const { rulesetVersion, active, candidates } = writingRules({ section, includeProposed: true });
   const abstract = section === "abstract";
   const steps = [
@@ -134,13 +141,36 @@ export function writingWorkflow({ section, mode, researchStage, context, revisio
     },
     {
       action:
-        "Revisi bagian yang perlu diperbaiki dan ulangi validasi programatik serta tinjauan semantik. Serahkan draf kepada pengguna untuk ditinjau.",
+        "Revisi bagian yang perlu diperbaiki dan ulangi validasi programatik serta tinjauan semantik." +
+        (outputFormat === "docx" ? "" : " Serahkan draf kepada pengguna untuk ditinjau."),
     },
   ];
+  if (outputFormat === "docx") {
+    steps.splice(2, 0, {
+      tool: "writing_document_constraints",
+      action:
+        "Isi profil DOCX dari pedoman yang diberikan pengguna. Terapkan pengaturan per dokumen atau per bagian sebelum ekspor.",
+    });
+    steps.push({
+      tool: "writing_validate_document",
+      action:
+        "Gunakan DOCX hasil ekspor atau file yang sedang ditinjau. Kumpulkan pengamatan dari file dan hasil render, lalu uji terhadap profil. Setelah pemeriksaan, serahkan file .docx melalui lampiran atau tautan yang dapat dibuka pengguna.",
+    });
+  }
   return {
     section,
     mode,
     researchStage: researchStage ?? null,
+    ...(outputFormat ? { outputFormat } : {}),
+    ...(outputFormat === "docx"
+      ? {
+          deliverable: {
+            type: "file",
+            extension: ".docx",
+            mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          },
+        }
+      : {}),
     rulesetVersion,
     context: assessContext(section, researchStage, context),
     steps,
