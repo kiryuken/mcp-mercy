@@ -72,7 +72,7 @@ npm install --global mcp-mercy@latest
 mercy --version
 ```
 
-Sesuaikan nama tarball dengan versi di `package.json`. Verifikasi `mercy serve` menampilkan enam tool penulisan dari instalasi registry melalui klien MCP. [Persyaratan otentikasi publikasi npm](https://docs.npmjs.com/requiring-2fa-for-package-publishing/).
+Sesuaikan nama tarball dengan versi di `package.json`. Verifikasi `mercy serve` menampilkan enam tool penulisan dari instalasi registry melalui klien MCP. [Persyaratan autentikasi publikasi npm](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/)
 
 ## Push pertama ke GitHub
 
