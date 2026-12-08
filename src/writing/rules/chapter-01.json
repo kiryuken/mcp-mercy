@@ -1,0 +1,77 @@
+{
+  "section": "chapter_1",
+  "rulesetVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "CH1-004",
+      "name": "Kesamaan jumlah masalah dan RQ",
+      "description": "Jumlah identifikasi permasalahan sama dengan jumlah pertanyaan penelitian.",
+      "status": "recorded",
+      "severity": "mandatory",
+      "validation": "programmatic",
+      "source": "user_note",
+      "appliesTo": ["chapter_1"]
+    },
+    {
+      "id": "CH1-005",
+      "name": "Hubungan masalah dan RQ",
+      "description": "Setiap identifikasi permasalahan memiliki hubungan substansi dengan RQ yang bersesuaian.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["chapter_1"],
+      "review": "Bandingkan isi masalah dengan RQ yang bersesuaian. Catat pemetaan yang meragukan dengan ID atau lokasi."
+    },
+    {
+      "id": "CH1-006",
+      "name": "Hubungan RQ dan tujuan",
+      "description": "Setiap RQ memiliki tujuan penelitian yang bersesuaian.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["chapter_1"],
+      "review": "Periksa apakah tujuan mencerminkan pertanyaan penelitian yang bersesuaian."
+    },
+    {
+      "id": "CH1-007",
+      "name": "Dasar masalah di latar belakang",
+      "description": "Setiap identifikasi permasalahan memiliki dasar dalam latar belakang.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "semantic",
+      "source": "design_proposal",
+      "appliesTo": ["chapter_1"],
+      "review": "Tunjukkan bagian latar belakang yang mendasari setiap masalah dan catat dasar yang belum terlihat."
+    },
+    {
+      "id": "CH1-008",
+      "name": "Keterlacakan klaim",
+      "description": "Klaim faktual yang memerlukan referensi didukung sumber yang dapat ditelusuri.",
+      "status": "proposed",
+      "severity": "advisory",
+      "validation": "hybrid",
+      "source": "design_proposal",
+      "appliesTo": ["chapter_1"],
+      "review": "Periksa bagian sumber yang relevan untuk tiap klaim. Catat halaman dan identitas sumber serta keterbatasan akses atau bukti."
+    }
+  ],
+  "aliases": [
+    {
+      "id": "CH1-001",
+      "ruleId": "GLB-006",
+      "appliesTo": ["chapter_1"]
+    },
+    {
+      "id": "CH1-002",
+      "ruleId": "GLB-004",
+      "appliesTo": ["chapter_1"]
+    },
+    {
+      "id": "CH1-003",
+      "ruleId": "GLB-005",
+      "appliesTo": ["chapter_1"]
+    }
+  ]
+}

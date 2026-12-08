@@ -1,25 +1,31 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 ### Ditambahkan
 
+- Katalog 116 constraint DOCX dalam 11 kelompok, dengan profil dokumen dan bagian serta validasi hasil pengamatan dari klien.
+- Workflow dengan keluaran DOCX memandu pengisian profil, pemeriksaan hasil ekspor, dan penyerahan file Word langsung kepada pengguna.
+- Empat tool Academic Writing untuk aturan, template, workflow, dan pemeriksaan Markdown pada abstrak proposal, abstrak final, serta BAB I.
+- Ruleset `1.0.0` dengan status persetujuan, alias aturan global, pemeriksaan format dan jumlah masalah–pertanyaan, serta rubrik semantik untuk klien.
+- Pengujian instalasi tarball npm melalui CLI dan transport MCP stdio di luar checkout proyek.
 - Tool `pdf_read` untuk membaca PDF publik Mercu Buana dengan teks per halaman, citation, SHA-256, dan kelanjutan teks tanpa melewati sisa halaman.
 - Batas unduhan 20 MiB, validasi setiap redirect, timeout, serta worker ekstraksi dengan batas memori dan konkurensi.
 - Pengujian PDF sintetis, penolakan file rusak/berpassword, kontrak MCP, dan PDF publik pada suite live.
 
 ### Diubah
 
-- Versi source disiapkan menjadi `1.1.0`; rilis npm `1.0.0` tetap tersedia sampai pembaruan diterbitkan.
+- Perbarui versi CLI dan server menjadi `1.2.0`.
 - Metadata `repository_item` mengarahkan pembacaan file publik ke `pdf_read`.
 
 ### Diperbaiki
 
+- Perbarui dependensi langsung dan transitif yang dilaporkan oleh audit npm.
 - Deteksi browser macOS memakai format path POSIX secara eksplisit agar pengujian lintas platform juga lulus pada runner Windows.
 
 ### Dokumentasi
 
-- Perbarui status distribusi dan panduan instalasi setelah `mcp-mercy@1.0.0` tersedia di npm.
+- Tambahkan panduan Academic Writing, constraint DOCX, serta perintah instalasi dan pembaruan dari registry npm.
 
 ## 1.0.0 - 2026-11-02
 
